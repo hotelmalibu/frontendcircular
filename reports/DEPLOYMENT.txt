@@ -1,33 +1,15 @@
-INTEGRACION DE INFORMES DE INVESTIGACION
+INFORMES EN NUEVA PESTANA
 
-Ubicacion: Lineas estrategicas > Innovacion > Investigacion y Desarrollo > Ver informes de investigacion.
+En Investigacion y Desarrollo hay dos enlaces: Ver informe 2024 y Ver informe 2025.
+Cada uno abre el informe completo en una nueva pestana con rel=noopener noreferrer.
+Las descargas PDF funcionan directamente en la pestana del informe.
+Se mantienen las restricciones CSP incluidas en los informes y las rutas fijas.
+Ya no se usa iframe ni el receptor postMessage del portal. Noopener impide acceso mediante window.opener; no aisla el almacenamiento del mismo origen. Los informes publicados deben ser contenido confiable. Para aislar tambien cookies y almacenamiento se necesita otro origen sin cookies compartidas.
 
-QUE SUBIR
-Se deben subir archivos, no solo enlaces. Los enlaces funcionan despues de alojar los informes.
-En C:\laragon\www\frontendcircular ejecutar npm run build y publicar TODO el contenido de build, incluyendo informes/2024, informes/2025, static, index.html y .htaccess (Apache) o web.config (IIS).
-No subir src, reports, node_modules, .env ni el repositorio completo. Configurar la raiz publica del servidor en el resultado compilado, nunca en la raiz del proyecto.
-La compilacion de verificacion se encuentra en .audit-build-reports; build se genera con npm run build.
-Los informes agregan aproximadamente 79 MB, principalmente PDF e imagenes.
-
-ACTUALIZAR LOS INFORMES
-Las copias editables estan en reports/2024 y reports/2025. Los originales en Downloads no fueron modificados.
-Primera instalacion: ejecutar npm ci dentro de cada una de esas carpetas.
-Despues de cambiar un informe, desde la raiz ejecutar npm run build:reports, luego npm run build.
-El script build:reports reemplaza solamente public/informes/2024 y public/informes/2025 con sus compilaciones nuevas.
-Los archivos public/informes estan incluidos en cualquier compilacion normal del portal.
-
-SEGURIDAD
-El visor no tiene allow-same-origin: sus scripts no pueden leer el DOM ni el almacenamiento del portal.
-Se usa un bundle clasico y fuentes incrustadas para funcionar con ese aislamiento.
-Las descargas pasan al portal mediante postMessage: se valida ventana emisora, origen opaco y nombre exacto de uno de los cinco PDF autorizados.
-Se retiraron Analytics y la importacion de Google Fonts de las copias integradas. La fuente de texto usa alternativas locales.
-CSP del informe limita scripts y recursos locales, bloquea conexiones externas, objetos y formularios.
-Mantener HTTPS y las cabeceras de public/.htaccess o public/web.config. Confirmar que el servidor realmente las aplica; Nginx requiere reglas equivalentes.
-Los informes son PUBLICOS. El visor no convierte los PDF en archivos privados. Si requieren autenticacion, deben servirse por un backend autorizado.
-Los enlaces sociales emergentes quedan bloqueados dentro del visor.
-No habilitar allow-same-origin junto con allow-scripts en este despliegue.
-
-OBSERVACIONES
-El informe etiquetado 2025 contiene perspectivas 2026 y su PDF original se llama ANDI_EconomiaCircular_Informe2026.pdf (con tilde en Economia). Se conserva el archivo original.
-El CSS original contenia referencias a imagenes inexistentes: se eliminaron esas referencias de fondo en las copias integradas.
-La auditoria npm de las dependencias de ambos informes no reporto vulnerabilidades en la revision. Esto no certifica todo el portal ni el codigo de terceros copiado manualmente.
+PUBLICACION
+Desde C:\laragon\www\frontendcircular ejecutar npm run build.
+Publicar todo el contenido de build, incluyendo informes/2024 e informes/2025.
+No basta con subir enlaces. No publicar src, reports, node_modules ni archivos .env.
+Para modificar el contenido de los informes: editar reports/2024 o reports/2025, ejecutar npm run build:reports y luego npm run build.
+Los informes son publicos. Mantener HTTPS y verificar las cabeceras del servidor.
+Este cambio se realizo en C:\laragon\www\frontendcircular; otras copias como E:\circular\frontend deben recibirlo antes de compilar.
