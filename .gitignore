@@ -29,3 +29,7 @@ yarn-error.log*
 
 packaje.json
 packaje-lock.json
+
+/reports/*/node_modules/
+/reports/*/dist/
+/.audit-build-reports/

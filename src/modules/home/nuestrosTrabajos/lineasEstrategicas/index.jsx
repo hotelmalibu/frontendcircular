@@ -17,6 +17,8 @@ import bannerImg from "../../../../assets/lineasestrategicas/Banner.png";
 import ImpactSection from "../../../../components/home/nosotros/conocenos/quienesSomos/ImpactSection.jsx";
 import bannerService, { subscribeToBannerUpdates } from "../../../../services/bannerService";
 
+import ResearchReports from "./ResearchReports";
+
 const DATA_LINEAS = [
   {
     id: "cadenas",
@@ -327,6 +329,7 @@ export default function LineasEstrategicasPage() {
                         </h4>
                         <div className="text-lg md:text-xl font-medium leading-relaxed italic opacity-95">
                           {activeData.articulationNode ? activeData.articulationNode : activeData.articulation}
+                          {activeData.id === "innovacion" && <ResearchReports />}
                         </div>
                       </div>
                     </div>

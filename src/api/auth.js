@@ -26,6 +26,11 @@ export const getCurrentUser = () => api.get(`/auth/user`);
 // Approval Workflow
 export const getApprovals = () => api.get(`/auth/approvals`);
 export const updateUserStatus = (userId, status) => api.post(`/auth/users/${userId}/status`, { status });
+
+// Registration Requests Workflow (Pre-registro / Solicitudes de acceso)
+export const submitRegistrationRequest = (data) => api.post(`/auth/registration-requests`, data);
+export const getRegistrationRequests = (params) => api.get(`/auth/registration-requests`, { params });
+export const updateRegistrationRequestStatus = (id, data) => api.patch(`/auth/registration-requests/${id}/status`, data);
 // Security Logs
 export const getSecurityLogs = (params) => api.get(`/auth/security-logs`, { params });
 export const markSecurityLogAsViewed = (id) => api.patch(`/auth/security-logs/${id}/viewed`);

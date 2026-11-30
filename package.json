@@ -55,7 +55,8 @@
     "security:check": "node scripts/security-check.cjs",
     "lint": "eslint src scripts --ext .js,.jsx,.cjs --max-warnings=0",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build:reports": "node scripts/build-reports.cjs"
   },
   "eslintConfig": {
     "extends": [
