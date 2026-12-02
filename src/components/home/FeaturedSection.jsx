@@ -26,13 +26,22 @@ export default function FeaturedSection() {
     let mounted = true;
     const load = async () => {
       try {
-        // Fetch both news and documents
-        const [newsResponse, documentsResponse] = await Promise.all([
+        // Fetch both news and documents independently
+        const [newsResult, documentsResult] = await Promise.allSettled([
           getPublishedNewsWithImages(),
           getDocuments({ status: 'approved' })
         ]);
 
         if (!mounted) return;
+
+        const newsResponse = newsResult.status === 'fulfilled' ? newsResult.value : [];
+        const documentsResponse = documentsResult.status === 'fulfilled' ? documentsResult.value : [];
+        if (newsResult.status === 'rejected') {
+          clientLogger.error('Error cargando noticias:', newsResult.reason);
+        }
+        if (documentsResult.status === 'rejected') {
+          clientLogger.error('Error cargando documentos:', documentsResult.reason);
+        }
 
         // Process news
         let newsArray = [];

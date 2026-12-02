@@ -60,8 +60,8 @@ const ProjectCard = ({ p, i }) => {
 
   const imageUrl = p.cover_image?.url || p.cover_image_url || p.img || categoryFallback;
 
-  const fileUrl = p.upload_file?.path
-    ? `https://api-ecocircular.creativostecnologicosit.com/storage/${p.upload_file.path}`
+  const fileUrl = p.upload_file
+    ? (getImageProxyUrl(p.upload_file) || p.file_url || null)
     : (p.file_url || null);
 
   return (
@@ -152,7 +152,7 @@ export default function ProyectosYAlianzas() {
         setCategories([{ id: "all", name: "Todos los proyectos" }, ...cats]);
 
         const projects = projectsResponse?.data?.items || [];
-        setAllProjects(projects.filter(p => p.status === 'published'));
+        setAllProjects(projects.filter(p => !p.status || p.status === 'published'));
 
         const types = typesResponse?.data?.items || [];
         const tType = types.find(t => t.label?.toLowerCase().includes("territorial"));
